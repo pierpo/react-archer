@@ -9,17 +9,14 @@ import { SourceToTargetsArrayType } from './ArcherContainer.types';
 
 const possibleShapes: Array<ValidShapeTypes> = ['arrow', 'circle'];
 
-export const getEndShapeFromStyle = (shapeObj: LineType) => {
-  if (!shapeObj.endShape) {
-    return possibleShapes[0];
-  }
+const getDeclaredShape = (shape?: ShapeType): ValidShapeTypes | undefined =>
+  shape
+    ? (Object.keys(shape) as ValidShapeTypes[]).find((key) => possibleShapes.includes(key))
+    : undefined;
 
-  return (
-    (Object.keys(shapeObj.endShape) as ValidShapeTypes[]).filter((key) =>
-      possibleShapes.includes(key),
-    )[0] || possibleShapes[0]
-  );
-};
+/** Precedence: per-relation style -> container endShape -> arrow. */
+export const getEndShapeFromStyle = (shapeObj: LineType, containerEndShape?: ShapeType) =>
+  getDeclaredShape(shapeObj.endShape) ?? getDeclaredShape(containerEndShape) ?? possibleShapes[0];
 
 export const getSourceToTargets = (
   sourceToTargetsMap: Record<string, SourceToTargetsArrayType>,
@@ -35,7 +32,7 @@ export const getSourceToTargets = (
 };
 
 export const createShapeObj = (style: LineType, endShape: ShapeType) => {
-  const chosenEndShape = getEndShapeFromStyle(style);
+  const chosenEndShape = getEndShapeFromStyle(style, endShape);
   const shapeObjMap = {
     arrow: () => ({
       arrow: {
