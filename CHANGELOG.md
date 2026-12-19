@@ -1,5 +1,16 @@
 # Changelog
 
+## [5.3.0](https://github.com/pierpo/react-archer/compare/v5.2.0...v5.3.0) (2026-12-19)
+
+### Features
+
+* add corner anchors ([#228](https://github.com/pierpo/react-archer/issues/228)) ([9e28fbd](https://github.com/pierpo/react-archer/commit/9e28fbd934e78b6b759ac8788806aaf77519fc2e)), closes [#118](https://github.com/pierpo/react-archer/issues/118)
+
+### Bug Fixes
+
+* honor the container endShape when the relation declares none ([#226](https://github.com/pierpo/react-archer/issues/226)) ([894b8d3](https://github.com/pierpo/react-archer/commit/894b8d340765adc9b69fd91d8f469ba65899f481)), closes [#166](https://github.com/pierpo/react-archer/issues/166)
+* keep the ref set on the ArcherElement child ([#227](https://github.com/pierpo/react-archer/issues/227)) ([7878c80](https://github.com/pierpo/react-archer/commit/7878c806c63c5b06f1a6fceb349a3ad3974c62ef)), closes [#180](https://github.com/pierpo/react-archer/issues/180)
+
 ## [5.2.0](https://github.com/pierpo/react-archer/compare/v5.1.0...v5.2.0) (2026-12-19)
 
 ### Features
