@@ -20,6 +20,7 @@ const sidebars: SidebarsConfig = {
         'examples/straight-lines',
         'examples/anchor-offsets',
         'examples/middle-anchor',
+        'examples/corner-anchors',
         'examples/custom-labels',
         'examples/circle-ends',
         'examples/start-markers',

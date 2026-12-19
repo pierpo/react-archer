@@ -22,6 +22,18 @@ function computeCoordinatesFromAnchorPosition(
     case 'right':
       return rectToPoint(rect).add(new Vector2(rect.width, rect.height / 2));
 
+    case 'top-left':
+      return rectToPoint(rect);
+
+    case 'top-right':
+      return rectToPoint(rect).add(new Vector2(rect.width, 0));
+
+    case 'bottom-left':
+      return rectToPoint(rect).add(new Vector2(0, rect.height));
+
+    case 'bottom-right':
+      return rectToPoint(rect).add(new Vector2(rect.width, rect.height));
+
     case 'middle':
       return rectToPoint(rect).add(new Vector2(rect.width / 2, rect.height / 2));
 

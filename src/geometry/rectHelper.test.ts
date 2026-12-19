@@ -1,4 +1,5 @@
-import { resolveAutoAnchor } from './rectHelper';
+import { getPointCoordinatesFromAnchorPosition, resolveAutoAnchor } from './rectHelper';
+import Vector2 from './Vector2';
 
 // Minimal DOMRect factory — only the fields resolveAutoAnchor reads.
 const rect = (left: number, top: number, width = 100, height = 50): DOMRect =>
@@ -40,5 +41,19 @@ describe('resolveAutoAnchor', () => {
   it('falls back to middle when a rect is missing', () => {
     expect(resolveAutoAnchor(null, own)).toEqual('middle');
     expect(resolveAutoAnchor(own, undefined)).toEqual('middle');
+  });
+});
+
+describe('getPointCoordinatesFromAnchorPosition', () => {
+  const parent = new Vector2(10, 20);
+  const box = rect(50, 75); // 100 x 50
+
+  it.each([
+    ['top-left', 40, 55],
+    ['top-right', 140, 55],
+    ['bottom-left', 40, 105],
+    ['bottom-right', 140, 105],
+  ] as const)('places the %s anchor on the corner, relative to the parent', (anchor, x, y) => {
+    expect(getPointCoordinatesFromAnchorPosition(anchor, parent, box)).toEqual(new Vector2(x, y));
   });
 });
