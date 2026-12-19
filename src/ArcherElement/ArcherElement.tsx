@@ -5,6 +5,7 @@ import { RelationType } from '../types';
 import { encodeId } from '../utils/encodeId';
 import { useDeepCompareEffect } from '../utils/useDeepCompareEffect';
 import { generateSourceToTarget, assertContextExists } from './ArcherElement.helpers';
+import { getElementRef, mergeRefs } from '../utils/mergeRefs';
 
 export type ArcherElementProps = {
   /**
@@ -68,10 +69,11 @@ const ArcherElement = ({ id, relations = [], children }: ArcherElementProps) => 
 
   // Check that we only have one child to ArcherElement
   React.Children.only(children);
-  // Now, we'll render this child by getting its ref. The ref will be used to compute the element's position.
-  // I'm pretty sure there's a cleaner way to get the ref of the child... feel free to suggest it!
-  const child = children;
-  return React.cloneElement(child, { ...child.props, ref });
+  // Render the child with our ref to compute its position, while keeping the ref its parent gave it.
+  const childRef = getElementRef<HTMLElement>(children);
+  const mergedRef = useMemo(() => mergeRefs(ref, childRef), [childRef]);
+
+  return React.cloneElement(children, { ref: mergedRef });
 };
 
 export default ArcherElement;
