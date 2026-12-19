@@ -74,6 +74,16 @@ context('React Archer', () => {
     });
   });
 
+  describe('Corner anchors', () => {
+    beforeEach(() => {
+      cy.visit('/?example=corner-anchors');
+    });
+
+    it('should draw arrows from and to corners', () => {
+      cy.matchImageSnapshot();
+    });
+  });
+
   describe('Custom labels', () => {
     beforeEach(() => {
       cy.visit('/?example=custom-labels');
