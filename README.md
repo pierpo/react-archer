@@ -71,8 +71,21 @@ local development and end-to-end tests:
 yarn install
 yarn start        # run the example app at http://localhost:8080
 yarn test         # format, lint, typecheck and unit tests
-yarn test:e2e     # Cypress end-to-end tests
+yarn test:e2e     # Cypress end-to-end tests (needs Docker)
 ```
+
+The end-to-end tests compare screenshots against the baselines in
+`cypress/snapshots`. They run inside the official Cypress Docker image, locally
+and in CI, so the rendering is pixel-identical everywhere:
+
+```bash
+yarn test:e2e                   # run the suite in Docker
+yarn test:e2e:update-snapshots  # regenerate the baselines after a visual change
+yarn test:e2e:open              # interactive Cypress, for debugging (run `yarn start` first)
+```
+
+Screenshots taken outside Docker (e.g. with `yarn test:e2e:open` on macOS) won't
+match the baselines: use it to debug, not to judge.
 
 ### Commit & PR conventions
 
