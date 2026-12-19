@@ -10,6 +10,31 @@ sidebar_position: 3
 The object types accepted by [`<ArcherElement>`](./archer-element.md) and
 [`<ArcherContainer>`](./archer-container.md).
 
+## Importing the types
+
+Every public type is exported from the package root:
+
+```ts
+import type {
+  ArcherContainerProps,
+  ArcherContainerRef,
+  ArcherElementProps,
+  RelationType, // Relation
+  LineType, // Line styling
+  ShapeType, // End shape
+  ArrowShapeType,
+  CircleShapeType,
+  AnchorPositionType, // Anchors
+  ValidLineStyles, // 'angle' | 'straight' | 'curve'
+} from 'react-archer';
+```
+
+:::caution Don't import from `react-archer/lib/...`
+The type declarations ship as a single bundled file, so paths such as
+`react-archer/lib/types` no longer exist. See
+[Troubleshooting](../troubleshooting.md#cannot-find-module-react-archerlib).
+:::
+
 ## Relation
 
 A single arrow originating from an `ArcherElement`, passed in its `relations`
