@@ -5,7 +5,8 @@ import { RelationType } from '../types';
 import { encodeId } from '../utils/encodeId';
 import { useDeepCompareEffect } from '../utils/useDeepCompareEffect';
 import { generateSourceToTarget, assertContextExists } from './ArcherElement.helpers';
-import { getElementRef, mergeRefs } from '../utils/mergeRefs';
+import { getElementRef } from '../utils/getElementRef';
+import { mergeRefs } from '../utils/mergeRefs';
 
 export type ArcherElementProps = {
   /**
