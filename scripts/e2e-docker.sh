@@ -6,10 +6,13 @@ set -eu
 
 CYPRESS_VERSION=$(node -p "require('cypress/package.json').version")
 
+# CI runs on x86: force the same architecture (emulated on Apple Silicon), as
+# text anti-aliasing differs slightly between ARM and x86.
 docker run --rm -t \
+  --platform linux/amd64 \
   -v "$PWD":/e2e \
   -w /e2e \
-  -v react-archer-e2e-node-modules:/e2e/node_modules \
+  -v react-archer-e2e-node-modules-amd64:/e2e/node_modules \
   -v react-archer-e2e-yarn-cache:/root/.yarn/berry \
   -e CYPRESS_updateSnapshots="${CYPRESS_updateSnapshots:-false}" \
   --entrypoint sh \
