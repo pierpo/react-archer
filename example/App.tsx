@@ -5,6 +5,7 @@ import AngleLines from './AngleLines';
 import StraightLines from './StraightLines';
 import AnchorOffsets from './AnchorOffsets';
 import MiddleAnchor from './MiddleAnchor';
+import CornerAnchors from './CornerAnchors';
 import CustomLabels from './CustomLabels';
 import CircleEnds from './CircleEnds';
 import StartMarkers from './StartMarkers';
@@ -19,6 +20,7 @@ const EXAMPLES = [
   { slug: 'straight-lines', name: 'Straight lines', Component: StraightLines },
   { slug: 'anchor-offsets', name: 'Anchor offsets', Component: AnchorOffsets },
   { slug: 'middle-anchor', name: 'Middle anchor', Component: MiddleAnchor },
+  { slug: 'corner-anchors', name: 'Corner anchors', Component: CornerAnchors },
   { slug: 'custom-labels', name: 'Custom labels', Component: CustomLabels },
   { slug: 'circle-ends', name: 'Circle ends', Component: CircleEnds },
   { slug: 'start-markers', name: 'Start markers', Component: StartMarkers },
