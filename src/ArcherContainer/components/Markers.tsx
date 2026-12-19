@@ -87,7 +87,7 @@ const buildShape = ({
   refX: number;
   refY: number;
 } => {
-  const chosenEndShape = getEndShapeFromStyle(style);
+  const chosenEndShape = getEndShapeFromStyle(style, endShape);
 
   const shapeMap = {
     circle: circleMarker(style, endShape),

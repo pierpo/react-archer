@@ -25,6 +25,16 @@ describe('getEndShapeFromStyle', () => {
   it('falls back to arrow when the endShape has no known shape key', () => {
     expect(getEndShapeFromStyle({ endShape: {} })).toEqual('arrow');
   });
+
+  it('falls back to the container endShape when the style declares none', () => {
+    expect(getEndShapeFromStyle({}, { circle: { radius: 2 } })).toEqual('circle');
+  });
+
+  it('prefers the style endShape over the container one', () => {
+    expect(getEndShapeFromStyle({ endShape: { arrow: {} } }, { circle: { radius: 2 } })).toEqual(
+      'arrow',
+    );
+  });
 });
 
 describe('getSourceToTargets', () => {
@@ -49,6 +59,12 @@ describe('createShapeObj', () => {
     );
 
     expect(result).toEqual({ arrow: { arrowLength: 99, arrowThickness: 6 } });
+  });
+
+  it('uses the container circle when the style declares no endShape', () => {
+    const result = createShapeObj({}, { circle: { radius: 2 } });
+
+    expect(result).toEqual({ circle: { radius: 2 } });
   });
 });
 
