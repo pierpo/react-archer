@@ -6,7 +6,7 @@ import { encodeId } from '../utils/encodeId';
 import { useDeepCompareEffect } from '../utils/useDeepCompareEffect';
 import { generateSourceToTarget, assertContextExists } from './ArcherElement.helpers';
 
-type ArcherElementProps = {
+export type ArcherElementProps = {
   /**
    * The id that will identify the Archer Element.
    */

@@ -75,8 +75,9 @@ export type ArcherContainerRef = {
   arrowMarkerUniquePrefix: string;
 };
 
-// Keep this name for retrocompatibility
-// should be a breaking change of 4.0.0
+/**
+ * @deprecated Use `ArcherContainerRef` instead. Kept for backward compatibility.
+ */
 export type ArcherContainerHandle = ArcherContainerRef;
 
 export type SourceToTargetsArrayType = SourceToTargetType[];
