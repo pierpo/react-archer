@@ -37,3 +37,31 @@ jobs:
 
       - name: Build
         run: yarn build
+
+  e2e:
+    runs-on: ubuntu-latest
+    # Same image as `yarn test:e2e` locally, so screenshots match the baselines.
+    # Keep the tag in sync with the cypress version in yarn.lock.
+    container:
+      image: cypress/included:13.17.0
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Enable Corepack
+        run: corepack enable
+
+      - name: Install dependencies
+        run: yarn install --immutable
+
+      - name: E2E tests
+        run: yarn test:e2e:run
+
+      - name: Upload snapshot diffs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-diffs
+          path: |
+            cypress/snapshots/**/__diff_output__
+            cypress/screenshots
