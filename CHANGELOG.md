@@ -1,5 +1,11 @@
 # Changelog
 
+## [5.2.0](https://github.com/pierpo/react-archer/compare/v5.1.0...v5.2.0) (2026-12-19)
+
+### Features
+
+* bundle type declarations and export public types from the root ([#224](https://github.com/pierpo/react-archer/issues/224)) ([95dd4fe](https://github.com/pierpo/react-archer/commit/95dd4fe75f4af941ce43a4f0d5dd1d4a5b5022e3)), closes [#223](https://github.com/pierpo/react-archer/issues/223)
+
 ## [5.1.0](https://github.com/pierpo/react-archer/compare/v5.0.0...v5.1.0) (2026-06-05)
 
 ### Features
