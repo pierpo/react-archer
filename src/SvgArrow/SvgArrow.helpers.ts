@@ -26,6 +26,19 @@ export function computeArrowDirectionVector(anchorOrientation: AnchorPositionTyp
         arrowY: 1,
       };
 
+    // Corners point outward along the diagonal (unit vector).
+    case 'top-left':
+      return { arrowX: -Math.SQRT1_2, arrowY: -Math.SQRT1_2 };
+
+    case 'top-right':
+      return { arrowX: Math.SQRT1_2, arrowY: -Math.SQRT1_2 };
+
+    case 'bottom-left':
+      return { arrowX: -Math.SQRT1_2, arrowY: Math.SQRT1_2 };
+
+    case 'bottom-right':
+      return { arrowX: Math.SQRT1_2, arrowY: Math.SQRT1_2 };
+
     default:
       return {
         arrowX: 0,
@@ -78,6 +91,13 @@ function computeAnchorControlPoint(
 
   if (anchorOrientation === 'left' || anchorOrientation === 'right') {
     return { x: baseX + (arrowX * spanX) / 2, y: baseY };
+  }
+
+  if (arrowX !== 0 && arrowY !== 0) {
+    // Corner: same offset on both axes so the path leaves/enters at 45°. Using the smaller
+    // span keeps the control point from overshooting the other element (no S-curve/zigzag).
+    const distance = Math.min(spanX, spanY) / 2;
+    return { x: baseX + Math.sign(arrowX) * distance, y: baseY + Math.sign(arrowY) * distance };
   }
 
   return { x: baseX, y: baseY };

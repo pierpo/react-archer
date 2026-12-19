@@ -107,7 +107,12 @@ endShape={{ circle: { radius: 6, fillColor: '#f472b6', strokeColor: '#be185d', s
 
 `targetAnchor` and `sourceAnchor` accept:
 
-`'top' | 'bottom' | 'left' | 'right' | 'middle' | 'auto'`
+`'top' | 'bottom' | 'left' | 'right' | 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right' | 'middle' | 'auto'`
+
+:::note Corners
+`top-left`, `top-right`, `bottom-left` and `bottom-right` anchor to the element's corner.
+The arrow leaves or enters it diagonally, at 45°.
+:::
 
 :::note `auto`
 The default. The facing edge is chosen automatically from the live positions of

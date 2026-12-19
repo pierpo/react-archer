@@ -3,7 +3,17 @@ import { Property } from 'csstype';
 
 export type ValidLineStyles = 'angle' | 'straight' | 'curve';
 
-export type AnchorPositionType = 'top' | 'bottom' | 'left' | 'right' | 'middle' | 'auto';
+export type AnchorPositionType =
+  | 'top'
+  | 'bottom'
+  | 'left'
+  | 'right'
+  | 'top-left'
+  | 'top-right'
+  | 'bottom-left'
+  | 'bottom-right'
+  | 'middle'
+  | 'auto';
 
 export type RelationType = {
   targetId: string;
