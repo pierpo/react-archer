@@ -42,6 +42,11 @@ export type ArcherContainerProps = {
   endShape?: ShapeType;
 
   /**
+   * Customize the start shape of the line, when `startMarker` is set. Defaults to the end shape.
+   */
+  startShape?: ShapeType;
+
+  /**
    * Set this to true of you want to render a marker at the start of the line
    */
   startMarker?: boolean;

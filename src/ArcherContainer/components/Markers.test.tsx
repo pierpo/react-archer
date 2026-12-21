@@ -6,10 +6,12 @@ import { SourceToTargetsArrayType } from '../ArcherContainer.types';
 const renderMarkers = ({
   style = {},
   endShape = {},
+  startShape,
   strokeColor = '#000',
 }: {
   style?: LineType;
   endShape?: ShapeType;
+  startShape?: ShapeType;
   strokeColor?: string;
 } = {}) => {
   const relation: SourceToTargetType = {
@@ -26,6 +28,7 @@ const renderMarkers = ({
         <ArrowMarkers
           sourceToTargetsMap={map}
           endShape={endShape}
+          startShape={startShape}
           strokeColor={strokeColor}
           uniqueId="u"
         />
@@ -80,5 +83,31 @@ describe('ArrowMarkers', () => {
     const container = renderMarkers({ style: { endShape: { circle: { strokeWidth: 0 } } } });
     // A borderless circle: 0 must be kept, not replaced by the default stroke width of 1.
     expect(container.querySelector('circle')?.getAttribute('stroke-width')).toEqual('0');
+  });
+
+  describe('start shape', () => {
+    const markerIds = (container: HTMLElement) =>
+      Array.from(container.querySelectorAll('marker')).map((marker) => marker.id);
+
+    it('renders no start marker when no start shape is set (the end marker is reused)', () => {
+      expect(markerIds(renderMarkers())).toEqual(['uab']);
+    });
+
+    it('renders a start marker from the container startShape', () => {
+      const container = renderMarkers({ startShape: { circle: { radius: 4 } } });
+
+      expect(markerIds(container)).toEqual(['uab', 'start-uab']);
+      expect(container.querySelector('#start-uab circle')?.getAttribute('r')).toEqual('4');
+      expect(container.querySelector('#uab path')).not.toBeNull();
+    });
+
+    it('lets the per-relation startShape override the container one', () => {
+      const container = renderMarkers({
+        style: { startShape: { circle: { radius: 6 } } },
+        startShape: { circle: { radius: 4 } },
+      });
+
+      expect(container.querySelector('#start-uab circle')?.getAttribute('r')).toEqual('6');
+    });
   });
 });

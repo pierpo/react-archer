@@ -249,14 +249,33 @@ describe('SvgArrow', () => {
       endingAnchorOrientation: 'top',
       strokeColor: 'blue',
       strokeWidth: 2,
-      arrowMarkerId: 'arrow123123',
+      startMarkerId: 'start-arrow123123',
+      endMarkerId: 'arrow123123',
       lineStyle: 'curve',
+      startShape: {
+        arrow: {
+          arrowLength: 10,
+        },
+      },
       endShape: {
         arrow: {
           arrowLength: 10,
         },
       },
     } as const;
+
+    it('should use the start marker and the start shape length at the start of the line', () => {
+      render(
+        <svg>
+          <SvgArrow {...props} enableStartMarker startShape={{ circle: { radius: 3 } }} />
+        </svg>,
+      );
+      const attributes = getBySelector('path')?.attributes;
+      expectAttribute(attributes, 'marker-start', 'url(#start-arrow123123)');
+      expectAttribute(attributes, 'marker-end', 'url(#arrow123123)');
+      // The line starts after the circle: radius 3 * 2 * strokeWidth 2 / 2 = 6px below the anchor.
+      expect(attributes?.getNamedItem('d')?.value).toMatch(/^M10,16 /);
+    });
 
     it('should render path with proper coordinates', () => {
       render(

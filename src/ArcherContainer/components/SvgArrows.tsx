@@ -7,7 +7,14 @@ import {
 } from '../../geometry/rectHelper';
 import SvgArrow from '../../SvgArrow/SvgArrow';
 import { SourceToTargetType } from '../../types';
-import { createShapeObj, getMarkerId, getSourceToTargets } from '../ArcherContainer.helpers';
+import {
+  createShapeObj,
+  getMarkerId,
+  getSourceToTargets,
+  getStartMarkerId,
+  getStartShapeInputs,
+  hasOwnStartShape,
+} from '../ArcherContainer.helpers';
 import { ArcherContainerProps, SourceToTargetsArrayType } from '../ArcherContainer.types';
 import { ElementRects } from '../ArcherContainer.hooks';
 
@@ -15,6 +22,7 @@ interface CommonProps {
   startMarker: ArcherContainerProps['startMarker'];
   endMarker: ArcherContainerProps['endMarker'];
   endShape: NonNullable<ArcherContainerProps['endShape']>;
+  startShape: ArcherContainerProps['startShape'];
   strokeColor: NonNullable<ArcherContainerProps['strokeColor']>;
   strokeWidth: NonNullable<ArcherContainerProps['strokeWidth']>;
   strokeDasharray: ArcherContainerProps['strokeDasharray'];
@@ -38,6 +46,13 @@ const AdaptedArrow = (
   const newEndMarker = style.endMarker ?? props.endMarker ?? true;
 
   const newEndShape = createShapeObj(style, props.endShape);
+  const startShapeInputs = getStartShapeInputs(style, props.endShape, props.startShape);
+  const newStartShape = createShapeObj(startShapeInputs.style, startShapeInputs.endShape);
+  const endMarkerId = getMarkerId(props.uniqueId, props.source, props.target);
+  // Without its own start shape, the start reuses the end marker (orient="auto-start-reverse").
+  const startMarkerId = hasOwnStartShape(style, props.startShape)
+    ? getStartMarkerId(props.uniqueId, props.source, props.target)
+    : endMarkerId;
 
   const domAttributes = props.domAttributes;
   const cursor = props.cursor;
@@ -97,11 +112,13 @@ const AdaptedArrow = (
       strokeWidth={newStrokeWidth}
       strokeDasharray={newStrokeDasharray}
       arrowLabel={props.label}
-      arrowMarkerId={getMarkerId(props.uniqueId, props.source, props.target)}
+      startMarkerId={startMarkerId}
+      endMarkerId={endMarkerId}
       lineStyle={newLineStyle}
       offset={newOffset}
       enableStartMarker={!!newStartMarker}
       disableEndMarker={!newEndMarker}
+      startShape={newStartShape}
       endShape={newEndShape}
       domAttributes={domAttributes}
       hitSlop={hitSlop}
@@ -142,6 +159,7 @@ export const SvgArrows = (
           startMarker={props.startMarker}
           endMarker={props.endMarker}
           endShape={props.endShape}
+          startShape={props.startShape}
           strokeColor={props.strokeColor}
           strokeWidth={props.strokeWidth}
           strokeDasharray={props.strokeDasharray}
