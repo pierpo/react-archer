@@ -1,5 +1,11 @@
 # Changelog
 
+## [5.4.0](https://github.com/pierpo/react-archer/compare/v5.3.0...v5.4.0) (2026-12-21)
+
+### Features
+
+* add startShape to customize the start of the arrow ([#201](https://github.com/pierpo/react-archer/issues/201)) ([5f2b2e2](https://github.com/pierpo/react-archer/commit/5f2b2e25928470f38f6ad78152d1cf159edf4315)), closes [#79](https://github.com/pierpo/react-archer/issues/79)
+
 ## [5.3.0](https://github.com/pierpo/react-archer/compare/v5.2.0...v5.3.0) (2026-12-19)
 
 ### Features
