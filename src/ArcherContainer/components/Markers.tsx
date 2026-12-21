@@ -1,7 +1,14 @@
 import React from 'react';
 import { LineType, ShapeType, SourceToTargetType } from '../../types';
 import { endShapeDefaultProp } from '../ArcherContainer.constants';
-import { getEndShapeFromStyle, getSourceToTargets, getMarkerId } from '../ArcherContainer.helpers';
+import {
+  getEndShapeFromStyle,
+  getSourceToTargets,
+  getMarkerId,
+  getStartMarkerId,
+  getStartShapeInputs,
+  hasOwnStartShape,
+} from '../ArcherContainer.helpers';
 import { SourceToTargetsArrayType } from '../ArcherContainer.types';
 import { firstDefined } from '../../utils/firstDefined';
 
@@ -96,18 +103,46 @@ const buildShape = ({
   return shapeMap[chosenEndShape]();
 };
 
+const Marker = ({
+  id,
+  ...shapeInputs
+}: {
+  id: string;
+  style: LineType;
+  strokeColor: string;
+  endShape: ShapeType;
+}) => {
+  const { markerHeight, markerWidth, path, refX, refY } = buildShape(shapeInputs);
+
+  return (
+    <marker
+      id={id}
+      markerWidth={markerWidth}
+      markerHeight={markerHeight}
+      refX={refX}
+      refY={refY}
+      orient="auto-start-reverse"
+      markerUnits="strokeWidth"
+    >
+      {path}
+    </marker>
+  );
+};
+
 /** Generates all the markers
  * We want one marker per arrow so that each arrow can have
- * a different color or size
+ * a different color or size. An arrow with its own start shape gets a second marker.
  * */
 export const ArrowMarkers = ({
   sourceToTargetsMap,
   endShape,
+  startShape,
   strokeColor,
   uniqueId,
 }: {
   sourceToTargetsMap: Record<string, SourceToTargetsArrayType>;
   endShape: ShapeType;
+  startShape?: ShapeType;
   strokeColor: string;
   uniqueId: string;
 }) => {
@@ -115,25 +150,19 @@ export const ArrowMarkers = ({
     <>
       {getSourceToTargets(sourceToTargetsMap).map(
         ({ source, target, style = {} }: SourceToTargetType) => {
-          const { markerHeight, markerWidth, path, refX, refY } = buildShape({
-            style,
-            endShape,
-            strokeColor,
-          });
+          const markerId = getMarkerId(uniqueId, source, target);
 
           return (
-            <marker
-              id={getMarkerId(uniqueId, source, target)}
-              key={getMarkerId(uniqueId, source, target)}
-              markerWidth={markerWidth}
-              markerHeight={markerHeight}
-              refX={refX}
-              refY={refY}
-              orient="auto-start-reverse"
-              markerUnits="strokeWidth"
-            >
-              {path}
-            </marker>
+            <React.Fragment key={markerId}>
+              <Marker id={markerId} style={style} endShape={endShape} strokeColor={strokeColor} />
+              {hasOwnStartShape(style, startShape) && (
+                <Marker
+                  id={getStartMarkerId(uniqueId, source, target)}
+                  strokeColor={strokeColor}
+                  {...getStartShapeInputs(style, endShape, startShape)}
+                />
+              )}
+            </React.Fragment>
           );
         },
       )}

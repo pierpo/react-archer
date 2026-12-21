@@ -21,16 +21,24 @@ type Props = {
   strokeWidth: number;
   strokeDasharray?: string;
   arrowLabel?: React.ReactNode | null | undefined;
-  arrowMarkerId: string;
+  startMarkerId: string;
+  endMarkerId: string;
   lineStyle: ValidLineStyles;
   offset?: number;
   enableStartMarker?: boolean;
   disableEndMarker?: boolean;
+  startShape: ShapeType;
   endShape: ShapeType;
   domAttributes?: DOMAttributes<SVGElement>;
   hitSlop?: number;
   cursor?: Property.Cursor;
 };
+
+/** Length taken by a marker at the end of the line, so the line stops where the marker starts. */
+const getShapeLength = (shape: ShapeType) =>
+  shape.circle
+    ? (shape.circle.radius ?? endShapeDefaultProp.circle.radius) * 2
+    : (shape.arrow?.arrowLength ?? endShapeDefaultProp.arrow.arrowLength) * 2;
 
 const SvgArrow = ({
   className,
@@ -42,25 +50,26 @@ const SvgArrow = ({
   strokeWidth,
   strokeDasharray,
   arrowLabel,
-  arrowMarkerId,
+  startMarkerId,
+  endMarkerId,
   lineStyle,
   offset,
   enableStartMarker,
   disableEndMarker,
+  startShape,
   endShape,
   domAttributes,
   hitSlop = 10,
   cursor = 'pointer',
 }: Props) => {
-  const actualArrowLength = endShape.circle
-    ? (endShape.circle.radius ?? endShapeDefaultProp.circle.radius) * 2
-    : (endShape.arrow?.arrowLength ?? endShapeDefaultProp.arrow.arrowLength) * 2;
+  const startShapeLength = getShapeLength(startShape);
+  const endShapeLength = getShapeLength(endShape);
 
   // Starting point with arrow
   const { xPoint: xStart, yPoint: yStart } = computeArrowPointAccordingToArrowHead(
     startingPoint.x,
     startingPoint.y,
-    enableStartMarker ? actualArrowLength : 0,
+    enableStartMarker ? startShapeLength : 0,
     strokeWidth,
     startingAnchorOrientation,
     lineStyle,
@@ -72,7 +81,7 @@ const SvgArrow = ({
   const { xPoint: xEnd, yPoint: yEnd } = computeArrowPointAccordingToArrowHead(
     endingPoint.x,
     endingPoint.y,
-    disableEndMarker ? 0 : actualArrowLength,
+    disableEndMarker ? 0 : endShapeLength,
     strokeWidth,
     endingAnchorOrientation,
     lineStyle,
@@ -118,8 +127,6 @@ const SvgArrow = ({
     yEnd,
   );
 
-  const markerUrl = `url(#${arrowMarkerId})`;
-
   return (
     <g className={className}>
       <path
@@ -130,8 +137,8 @@ const SvgArrow = ({
           strokeWidth,
           strokeDasharray,
         }}
-        markerStart={enableStartMarker ? markerUrl : undefined}
-        markerEnd={disableEndMarker ? undefined : markerUrl}
+        markerStart={enableStartMarker ? `url(#${startMarkerId})` : undefined}
+        markerEnd={disableEndMarker ? undefined : `url(#${endMarkerId})`}
       />
 
       {/* This a thicker fake path to grab DOM events - makes clicking on the arrow more usable */}

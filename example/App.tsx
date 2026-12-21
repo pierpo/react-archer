@@ -9,6 +9,7 @@ import CornerAnchors from './CornerAnchors';
 import CustomLabels from './CustomLabels';
 import CircleEnds from './CircleEnds';
 import StartMarkers from './StartMarkers';
+import StartShapes from './StartShapes';
 import StyledRelations from './StyledRelations';
 import Interactive from './Interactive';
 import DragAndDrop from './DragAndDrop';
@@ -24,6 +25,7 @@ const EXAMPLES = [
   { slug: 'custom-labels', name: 'Custom labels', Component: CustomLabels },
   { slug: 'circle-ends', name: 'Circle ends', Component: CircleEnds },
   { slug: 'start-markers', name: 'Start markers', Component: StartMarkers },
+  { slug: 'start-shapes', name: 'Start shapes', Component: StartShapes },
   { slug: 'styled-relations', name: 'Styled relations', Component: StyledRelations },
   { slug: 'interactive', name: 'Interactive', Component: Interactive },
   { slug: 'drag-and-drop', name: 'Drag & drop', Component: DragAndDrop },

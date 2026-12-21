@@ -3,6 +3,8 @@ import {
   getSourceToTargets,
   createShapeObj,
   getMarkerId,
+  getStartMarkerId,
+  getStartShapeInputs,
 } from './ArcherContainer.helpers';
 import { SourceToTargetType } from '../types';
 import { SourceToTargetsArrayType } from './ArcherContainer.types';
@@ -72,5 +74,41 @@ describe('getMarkerId', () => {
   it('concatenates the unique prefix with the source and target ids', () => {
     const id = getMarkerId('prefix', { id: 'a', anchor: 'top' }, { id: 'b', anchor: 'bottom' });
     expect(id).toEqual('prefixab');
+  });
+});
+
+describe('getStartShapeInputs', () => {
+  const endShape = { arrow: { arrowLength: 10 } };
+
+  it('reuses the end shape inputs when no start shape is set', () => {
+    const style = { endShape: { circle: { radius: 2 } } };
+    expect(getStartShapeInputs(style, endShape)).toEqual({ style, endShape });
+  });
+
+  it('uses the container startShape, ignoring the relation endShape', () => {
+    const startShape = { circle: { radius: 4 } };
+    expect(getStartShapeInputs({ endShape: { arrow: {} } }, endShape, startShape)).toEqual({
+      style: { endShape: undefined },
+      endShape: startShape,
+    });
+  });
+
+  it('uses the relation startShape first, falling back to the container startShape', () => {
+    const startShape = { circle: { radius: 4 } };
+    const style = { startShape: { circle: { radius: 6 } } };
+    expect(getStartShapeInputs(style, endShape, startShape)).toEqual({
+      style: { ...style, endShape: style.startShape },
+      endShape: startShape,
+    });
+  });
+});
+
+describe('getStartMarkerId', () => {
+  it('cannot collide with an end marker id', () => {
+    const source = { id: 'a', anchor: 'bottom' } as const;
+    // An end marker for a target whose id ends with "-start" would collide with a suffix.
+    const endId = getMarkerId('u', source, { id: 'b-start', anchor: 'top' });
+    const startId = getStartMarkerId('u', source, { id: 'b', anchor: 'top' });
+    expect(startId).not.toEqual(endId);
   });
 });

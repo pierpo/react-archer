@@ -29,6 +29,7 @@ const ArcherContainer = React.forwardRef<ArcherContainerHandle, ArcherContainerP
   (
     {
       endShape = endShapeDefaultProp,
+      startShape,
       strokeColor = '#f00',
       strokeWidth = 2,
       svgContainerStyle = {},
@@ -143,6 +144,7 @@ const ArcherContainer = React.forwardRef<ArcherContainerHandle, ArcherContainerP
             <defs>
               <ArrowMarkers
                 endShape={endShape}
+                startShape={startShape}
                 sourceToTargetsMap={sourceToTargetsMap}
                 strokeColor={strokeColor}
                 uniqueId={uniqueId}
@@ -152,6 +154,7 @@ const ArcherContainer = React.forwardRef<ArcherContainerHandle, ArcherContainerP
               startMarker={startMarker}
               endMarker={endMarker}
               endShape={endShape}
+              startShape={startShape}
               strokeColor={strokeColor}
               strokeWidth={strokeWidth}
               strokeDasharray={strokeDasharray}

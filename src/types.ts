@@ -68,6 +68,8 @@ export type ShapeType = {
 
 export type LineType = {
   endShape?: ShapeType;
+  /** Shape at the start of the line, when `startMarker` is set. Defaults to the end shape. */
+  startShape?: ShapeType;
   strokeColor?: string;
   strokeWidth?: number;
   strokeDasharray?: string;
