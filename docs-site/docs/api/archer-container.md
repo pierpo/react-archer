@@ -26,6 +26,7 @@ Any individual arrow can override them through its relation's
 | `noCurves` | `boolean` | `false` | Draw angles instead of curves (equivalent to `lineStyle="angle"`). |
 | `offset` | `number` | — | Space between an element and the start/end of its strokes, in px. |
 | `endShape` | [`EndShape`](./types.md#end-shape) | arrow | Default shape at the end of arrows. |
+| `startShape` | [`EndShape`](./types.md#end-shape) | end shape | Default shape at the start of arrows, when `startMarker` is set. |
 | `startMarker` | `boolean` | `false` | Render a marker at the start of arrows too. |
 | `endMarker` | `boolean` | `true` | Render a marker at the end of arrows. |
 | `svgContainerStyle` | `CSSProperties` | `{}` | Style of the SVG layer. Useful to set a `z-index` so arrows draw under your elements, for example. |

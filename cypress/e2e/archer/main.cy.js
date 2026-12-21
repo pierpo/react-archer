@@ -114,6 +114,16 @@ context('React Archer', () => {
     });
   });
 
+  describe('Start shapes', () => {
+    beforeEach(() => {
+      cy.visit('/?example=start-shapes');
+    });
+
+    it('should draw arrows with custom start shapes', () => {
+      cy.matchImageSnapshot();
+    });
+  });
+
   describe('Styled relations', () => {
     beforeEach(() => {
       cy.visit('/?example=styled-relations');

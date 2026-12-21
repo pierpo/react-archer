@@ -73,6 +73,7 @@ so a container sets the defaults and each relation overrides them as needed.
 | `startMarker` | `boolean` | `false` | Marker at the start of the arrow. |
 | `endMarker` | `boolean` | `true` | Marker at the end of the arrow. |
 | `endShape` | [`EndShape`](#end-shape) | arrow | Shape drawn at the end. |
+| `startShape` | [`EndShape`](#end-shape) | end shape | Shape drawn at the start, when `startMarker` is set. |
 
 ## End shape
 
@@ -86,6 +87,9 @@ endShape={{ arrow: { arrowLength: 10, arrowThickness: 6 } }}
 // circle
 endShape={{ circle: { radius: 6, fillColor: '#f472b6', strokeColor: '#be185d', strokeWidth: 3 } }}
 ```
+
+`startShape` takes the same object, for the start of the arrow (with `startMarker`).
+Without it, the start reuses the end shape.
 
 `arrow`:
 
