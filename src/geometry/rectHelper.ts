@@ -22,6 +22,18 @@ function computeCoordinatesFromAnchorPosition(
     case 'right':
       return rectToPoint(rect).add(new Vector2(rect.width, rect.height / 2));
 
+    case 'top-left':
+      return rectToPoint(rect);
+
+    case 'top-right':
+      return rectToPoint(rect).add(new Vector2(rect.width, 0));
+
+    case 'bottom-left':
+      return rectToPoint(rect).add(new Vector2(0, rect.height));
+
+    case 'bottom-right':
+      return rectToPoint(rect).add(new Vector2(rect.width, rect.height));
+
     case 'middle':
       return rectToPoint(rect).add(new Vector2(rect.width / 2, rect.height / 2));
 
@@ -48,14 +60,37 @@ export const getPointFromElement = (element: HTMLDivElement | null | undefined):
   return rectToPoint(rectp);
 };
 
+/**
+ * Resolves an `'auto'` anchor to a concrete edge: the side of `ownRect` that faces
+ * `otherRect`. Picks left/right when the horizontal gap dominates, top/bottom otherwise,
+ * so the arrow always takes the natural short path between the two elements. On a perfect
+ * diagonal, the vertical axis (top/bottom) wins.
+ */
+export const resolveAutoAnchor = (
+  ownRect: DOMRect | null | undefined,
+  otherRect: DOMRect | null | undefined,
+): AnchorPositionType => {
+  if (!ownRect || !otherRect) {
+    return 'middle';
+  }
+
+  const dx = otherRect.left + otherRect.width / 2 - (ownRect.left + ownRect.width / 2);
+  const dy = otherRect.top + otherRect.height / 2 - (ownRect.top + ownRect.height / 2);
+
+  const horizontalWins = Math.abs(dx) > Math.abs(dy);
+
+  if (horizontalWins) {
+    return dx >= 0 ? 'right' : 'left';
+  }
+
+  return dy >= 0 ? 'bottom' : 'top';
+};
+
 export const getPointCoordinatesFromAnchorPosition = (
   position: AnchorPositionType,
-  index: string,
   parentCoordinates: Vector2,
-  refs: Record<string, HTMLElement>,
+  rect: DOMRect | null | undefined,
 ): Vector2 | null => {
-  const rect = getRectFromElement(refs[index]);
-
   if (!rect) {
     return null;
   }
@@ -66,5 +101,5 @@ export const getPointCoordinatesFromAnchorPosition = (
     return null;
   }
 
-  return absolutePosition.substract(parentCoordinates);
+  return absolutePosition.subtract(parentCoordinates);
 };

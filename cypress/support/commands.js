@@ -24,6 +24,16 @@
 // -- This is will overwrite an existing command --
 // Cypress.Commands.overwrite("visit", (originalFn, url, options) => { ... })
 
-import { addMatchImageSnapshotCommand } from 'cypress-image-snapshot/command';
+import { addMatchImageSnapshotCommand } from '@simonsmith/cypress-image-snapshot/command';
 
+// No tolerance: the suite runs in a pinned Docker image (see
+// scripts/e2e-docker.sh), so rendering is identical between runs and any
+// differing pixel is a real change.
 addMatchImageSnapshotCommand();
+
+// Take screenshots only once web fonts are ready, so text is never captured
+// mid-swap.
+Cypress.Commands.overwrite('matchImageSnapshot', (originalFn, ...args) => {
+  cy.document().its('fonts.status').should('equal', 'loaded');
+  return originalFn(...args);
+});

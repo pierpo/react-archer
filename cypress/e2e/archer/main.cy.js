@@ -4,9 +4,9 @@ context('React Archer', () => {
     cy.contains('Root');
   });
 
-  describe('First example page', () => {
+  describe('Basic arrows', () => {
     beforeEach(() => {
-      cy.visit('/?example=1');
+      cy.visit('/?example=basic-arrows');
     });
 
     it('should draw arrows', () => {
@@ -14,9 +14,9 @@ context('React Archer', () => {
     });
   });
 
-  describe('Second example page', () => {
+  describe('Dynamic elements', () => {
     beforeEach(() => {
-      cy.visit('/?example=2');
+      cy.visit('/?example=dynamic-elements');
     });
 
     it('should draw arrows', () => {
@@ -34,19 +34,29 @@ context('React Archer', () => {
     });
   });
 
-  describe('Third example page', () => {
+  describe('Angle lines', () => {
     beforeEach(() => {
-      cy.visit('/?example=3');
+      cy.visit('/?example=angle-lines');
     });
 
-    it('should draw non curvy arrows', () => {
+    it('should draw arrows with right angles', () => {
       cy.matchImageSnapshot();
     });
   });
 
-  describe('Fourth example page', () => {
+  describe('Straight lines', () => {
     beforeEach(() => {
-      cy.visit('/?example=4');
+      cy.visit('/?example=straight-lines');
+    });
+
+    it('should draw straight arrows', () => {
+      cy.matchImageSnapshot();
+    });
+  });
+
+  describe('Anchor offsets', () => {
+    beforeEach(() => {
+      cy.visit('/?example=anchor-offsets');
     });
 
     it('should draw arrows with an offset', () => {
@@ -54,9 +64,9 @@ context('React Archer', () => {
     });
   });
 
-  describe('Fifth example page', () => {
+  describe('Middle anchor', () => {
     beforeEach(() => {
-      cy.visit('/?example=5');
+      cy.visit('/?example=middle-anchor');
     });
 
     it('should draw arrows with a middle anchor', () => {
@@ -64,9 +74,29 @@ context('React Archer', () => {
     });
   });
 
-  describe('Seventh example page', () => {
+  describe('Corner anchors', () => {
     beforeEach(() => {
-      cy.visit('/?example=7');
+      cy.visit('/?example=corner-anchors');
+    });
+
+    it('should draw arrows from and to corners', () => {
+      cy.matchImageSnapshot();
+    });
+  });
+
+  describe('Custom labels', () => {
+    beforeEach(() => {
+      cy.visit('/?example=custom-labels');
+    });
+
+    it('should draw arrows with custom labels', () => {
+      cy.matchImageSnapshot();
+    });
+  });
+
+  describe('Circle ends', () => {
+    beforeEach(() => {
+      cy.visit('/?example=circle-ends');
     });
 
     it('should draw arrows with circle end shapes', () => {
@@ -74,12 +104,42 @@ context('React Archer', () => {
     });
   });
 
-  describe('Eigth example page', () => {
+  describe('Start markers', () => {
     beforeEach(() => {
-      cy.visit('/?example=8');
+      cy.visit('/?example=start-markers');
     });
 
-    it('should draw arrows with straight lines and start markers', () => {
+    it('should draw arrows with start markers', () => {
+      cy.matchImageSnapshot();
+    });
+  });
+
+  describe('Styled relations', () => {
+    beforeEach(() => {
+      cy.visit('/?example=styled-relations');
+    });
+
+    it('should draw arrows with styled relations', () => {
+      cy.matchImageSnapshot();
+    });
+  });
+
+  describe('Interactive', () => {
+    beforeEach(() => {
+      cy.visit('/?example=interactive');
+    });
+
+    it('should draw interactive arrows', () => {
+      cy.matchImageSnapshot();
+    });
+  });
+
+  describe('Drag & drop', () => {
+    beforeEach(() => {
+      cy.visit('/?example=drag-and-drop');
+    });
+
+    it('should draw draggable arrows on their initial layout', () => {
       cy.matchImageSnapshot();
     });
   });

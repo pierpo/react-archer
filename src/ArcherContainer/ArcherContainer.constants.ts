@@ -1,4 +1,4 @@
-export const shapeDefaultProp = {
+export const endShapeDefaultProp = {
   arrow: {
     arrowLength: 10,
     arrowThickness: 6,

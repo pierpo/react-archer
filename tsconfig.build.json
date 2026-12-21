@@ -1,8 +1,9 @@
 {
-  "compilerOptions": {
-    "skipLibCheck": true
-  },
   "extends": "./tsconfig.json",
-  "include": ["src/"],
-  "exclude": ["**/*.test.*"]
+  "compilerOptions": {
+    "types": ["node"],
+    "rootDir": "src"
+  },
+  "include": ["src"],
+  "exclude": ["**/*.test.*", "src/**/__tests__/**"]
 }

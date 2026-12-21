@@ -1,6 +1,6 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`ArcherContainer rendering an svg with the marker element used to draw an svg arrow should render an arrow with className 1`] = `
+exports[`ArcherContainer > rendering an svg with the marker element used to draw an svg arrow > should render an arrow with className 1`] = `
 <body>
   <div>
     <div
@@ -11,21 +11,7 @@ exports[`ArcherContainer rendering an svg with the marker element used to draw a
       >
         <defs>
           <marker
-            id="arrow00001elem-leftelem-right-start"
-            markerHeight="6"
-            markerUnits="strokeWidth"
-            markerWidth="10"
-            orient="auto-start-reverse"
-            refX="0"
-            refY="3"
-          >
-            <path
-              d="M0,0 L0,6 L10,3 z"
-              fill="#f00"
-            />
-          </marker>
-          <marker
-            id="arrow00001elem-leftelem-right-end"
+            id="_r_5_elem-leftelem-right"
             markerHeight="6"
             markerUnits="strokeWidth"
             markerWidth="10"
@@ -43,9 +29,9 @@ exports[`ArcherContainer rendering an svg with the marker element used to draw a
           class="blink"
         >
           <path
-            d="M-20,0 C0,0 0,0 20,0"
-            marker-end="url(#arrow00001elem-leftelem-right-end)"
-            marker-start="url(#arrow00001elem-leftelem-right-start)"
+            d="M-20,0 C-40,0 40,0 20,0"
+            marker-end="url(#_r_5_elem-leftelem-right)"
+            marker-start="url(#_r_5_elem-leftelem-right)"
             style="fill: none; stroke: #f00; stroke-width: 2;"
           />
         </g>
@@ -65,7 +51,7 @@ exports[`ArcherContainer rendering an svg with the marker element used to draw a
 </body>
 `;
 
-exports[`ArcherContainer rendering an svg with the marker element used to draw an svg arrow should render no arrow if id is not found 1`] = `
+exports[`ArcherContainer > rendering an svg with the marker element used to draw an svg arrow > should render no arrow if id is not found 1`] = `
 <body>
   <div>
     <div
@@ -76,7 +62,7 @@ exports[`ArcherContainer rendering an svg with the marker element used to draw a
       >
         <defs>
           <marker
-            id="arrow00001elem-leftoh_20no-start"
+            id="_r_8_elem-leftoh_20no"
             markerHeight="6"
             markerUnits="strokeWidth"
             markerWidth="10"
@@ -106,7 +92,7 @@ exports[`ArcherContainer rendering an svg with the marker element used to draw a
 </body>
 `;
 
-exports[`ArcherContainer rendering an svg with the marker element used to draw an svg arrow should render simple elements 1`] = `
+exports[`ArcherContainer > rendering an svg with the marker element used to draw an svg arrow > should render simple elements 1`] = `
 <body>
   <div>
     <div
@@ -117,69 +103,7 @@ exports[`ArcherContainer rendering an svg with the marker element used to draw a
       >
         <defs>
           <marker
-            id="arrow00001elem-leftelem-right-end"
-            markerHeight="6"
-            markerUnits="strokeWidth"
-            markerWidth="10"
-            orient="auto-start-reverse"
-            refX="0"
-            refY="3"
-          >
-            <path
-              d="M0,0 L0,6 L10,3 z"
-              fill="#f00"
-            />
-          </marker>
-        </defs>
-        <g>
-          <path
-            d="M0,0 C10,0 10,0 20,0"
-            marker-end="url(#arrow00001elem-leftelem-right-end)"
-            style="fill: none; stroke: #f00; stroke-width: 2;"
-          />
-        </g>
-      </svg>
-      <div
-        style="height: 100%;"
-      >
-        <div>
-          element 1
-        </div>
-        <div>
-          element 2
-        </div>
-      </div>
-    </div>
-  </div>
-</body>
-`;
-
-exports[`ArcherContainer rendering an svg with the marker element used to draw an svg arrow should render the arrow on both ends 1`] = `
-<body>
-  <div>
-    <div
-      style="position: relative;"
-    >
-      <svg
-        style="position: absolute; width: 100%; height: 100%; top: 0px; left: 0px; pointer-events: none;"
-      >
-        <defs>
-          <marker
-            id="arrow00001elem-leftelem-right-start"
-            markerHeight="6"
-            markerUnits="strokeWidth"
-            markerWidth="10"
-            orient="auto-start-reverse"
-            refX="0"
-            refY="3"
-          >
-            <path
-              d="M0,0 L0,6 L10,3 z"
-              fill="#f00"
-            />
-          </marker>
-          <marker
-            id="arrow00001elem-leftelem-right-end"
+            id="_r_1_elem-leftelem-right"
             markerHeight="6"
             markerUnits="strokeWidth"
             markerWidth="10"
@@ -195,9 +119,8 @@ exports[`ArcherContainer rendering an svg with the marker element used to draw a
         </defs>
         <g>
           <path
-            d="M-20,0 C0,0 0,0 20,0"
-            marker-end="url(#arrow00001elem-leftelem-right-end)"
-            marker-start="url(#arrow00001elem-leftelem-right-start)"
+            d="M0,0 C-10,0 30,0 20,0"
+            marker-end="url(#_r_1_elem-leftelem-right)"
             style="fill: none; stroke: #f00; stroke-width: 2;"
           />
         </g>
@@ -217,7 +140,7 @@ exports[`ArcherContainer rendering an svg with the marker element used to draw a
 </body>
 `;
 
-exports[`ArcherContainer rendering an svg with the marker element used to draw an svg arrow should render the arrow only at start 1`] = `
+exports[`ArcherContainer > rendering an svg with the marker element used to draw an svg arrow > should render the arrow on both ends 1`] = `
 <body>
   <div>
     <div
@@ -228,7 +151,7 @@ exports[`ArcherContainer rendering an svg with the marker element used to draw a
       >
         <defs>
           <marker
-            id="arrow00001elem-leftelem-right-start"
+            id="_r_4_elem-leftelem-right"
             markerHeight="6"
             markerUnits="strokeWidth"
             markerWidth="10"
@@ -244,8 +167,9 @@ exports[`ArcherContainer rendering an svg with the marker element used to draw a
         </defs>
         <g>
           <path
-            d="M-20,0 C-10,0 -10,0 0,0"
-            marker-start="url(#arrow00001elem-leftelem-right-start)"
+            d="M-20,0 C-40,0 40,0 20,0"
+            marker-end="url(#_r_4_elem-leftelem-right)"
+            marker-start="url(#_r_4_elem-leftelem-right)"
             style="fill: none; stroke: #f00; stroke-width: 2;"
           />
         </g>
@@ -265,7 +189,7 @@ exports[`ArcherContainer rendering an svg with the marker element used to draw a
 </body>
 `;
 
-exports[`ArcherContainer rendering an svg with the marker element used to draw an svg arrow should render the arrow with a circle end when provided 1`] = `
+exports[`ArcherContainer > rendering an svg with the marker element used to draw an svg arrow > should render the arrow only at start 1`] = `
 <body>
   <div>
     <div
@@ -276,7 +200,55 @@ exports[`ArcherContainer rendering an svg with the marker element used to draw a
       >
         <defs>
           <marker
-            id="arrow00001elem-leftelem-right-end"
+            id="_r_7_elem-leftelem-right"
+            markerHeight="6"
+            markerUnits="strokeWidth"
+            markerWidth="10"
+            orient="auto-start-reverse"
+            refX="0"
+            refY="3"
+          >
+            <path
+              d="M0,0 L0,6 L10,3 z"
+              fill="#f00"
+            />
+          </marker>
+        </defs>
+        <g>
+          <path
+            d="M-20,0 C-30,0 10,0 0,0"
+            marker-start="url(#_r_7_elem-leftelem-right)"
+            style="fill: none; stroke: #f00; stroke-width: 2;"
+          />
+        </g>
+      </svg>
+      <div
+        style="height: 100%;"
+      >
+        <div>
+          element 1
+        </div>
+        <div>
+          element 2
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+`;
+
+exports[`ArcherContainer > rendering an svg with the marker element used to draw an svg arrow > should render the arrow with a circle end when provided 1`] = `
+<body>
+  <div>
+    <div
+      style="position: relative;"
+    >
+      <svg
+        style="position: absolute; width: 100%; height: 100%; top: 0px; left: 0px; pointer-events: none;"
+      >
+        <defs>
+          <marker
+            id="_r_3_elem-leftelem-right"
             markerHeight="44"
             markerUnits="strokeWidth"
             markerWidth="44"
@@ -296,8 +268,8 @@ exports[`ArcherContainer rendering an svg with the marker element used to draw a
         </defs>
         <g>
           <path
-            d="M0,0 C11,0 11,0 22,0"
-            marker-end="url(#arrow00001elem-leftelem-right-end)"
+            d="M0,0 C-11,0 33,0 22,0"
+            marker-end="url(#_r_3_elem-leftelem-right)"
             style="fill: none; stroke: #f00; stroke-width: 2;"
           />
         </g>
@@ -317,7 +289,7 @@ exports[`ArcherContainer rendering an svg with the marker element used to draw a
 </body>
 `;
 
-exports[`ArcherContainer rendering an svg with the marker element used to draw an svg arrow should render the arrow with an arrow end by default 1`] = `
+exports[`ArcherContainer > rendering an svg with the marker element used to draw an svg arrow > should render the arrow with an arrow end by default 1`] = `
 <body>
   <div>
     <div
@@ -328,7 +300,7 @@ exports[`ArcherContainer rendering an svg with the marker element used to draw a
       >
         <defs>
           <marker
-            id="arrow00001elem-rightelem-left-end"
+            id="_r_2_elem-rightelem-left"
             markerHeight="6"
             markerUnits="strokeWidth"
             markerWidth="10"
@@ -344,8 +316,8 @@ exports[`ArcherContainer rendering an svg with the marker element used to draw a
         </defs>
         <g>
           <path
-            d="M0,0 C-10,0 -10,0 -20,0"
-            marker-end="url(#arrow00001elem-rightelem-left-end)"
+            d="M0,0 C10,0 -30,0 -20,0"
+            marker-end="url(#_r_2_elem-rightelem-left)"
             style="fill: none; stroke: #f00; stroke-width: 2;"
           />
         </g>
@@ -365,7 +337,7 @@ exports[`ArcherContainer rendering an svg with the marker element used to draw a
 </body>
 `;
 
-exports[`ArcherContainer rendering an svg with the marker element used to draw an svg arrow should render the arrows with labels 1`] = `
+exports[`ArcherContainer > rendering an svg with the marker element used to draw an svg arrow > should render the arrows with labels 1`] = `
 <body>
   <div>
     <div
@@ -376,7 +348,7 @@ exports[`ArcherContainer rendering an svg with the marker element used to draw a
       >
         <defs>
           <marker
-            id="arrow00001elem-leftelem-right-start"
+            id="_r_6_elem-leftelem-right"
             markerHeight="6"
             markerUnits="strokeWidth"
             markerWidth="10"
@@ -392,8 +364,8 @@ exports[`ArcherContainer rendering an svg with the marker element used to draw a
         </defs>
         <g>
           <path
-            d="M-20,0 C-10,0 -10,0 0,0"
-            marker-start="url(#arrow00001elem-leftelem-right-start)"
+            d="M-20,0 C-30,0 10,0 0,0"
+            marker-start="url(#_r_6_elem-leftelem-right)"
             style="fill: none; stroke: #f00; stroke-width: 2;"
           />
           <foreignobject
@@ -413,73 +385,6 @@ exports[`ArcherContainer rendering an svg with the marker element used to draw a
               </div>
             </div>
           </foreignobject>
-        </g>
-      </svg>
-      <div
-        style="height: 100%;"
-      >
-        <div>
-          element 1
-        </div>
-        <div>
-          element 2
-        </div>
-      </div>
-    </div>
-  </div>
-</body>
-`;
-
-exports[`ArcherContainer rendering an svg with the marker element used to draw an svg arrow should render the arrow at start with a circle end when provided and at end with a triangle when not provided 1`] = `
-<body>
-  <div>
-    <div
-      style="position: relative;"
-    >
-      <svg
-        style="position: absolute; width: 100%; height: 100%; top: 0px; left: 0px; pointer-events: none;"
-      >
-        <defs>
-          <marker
-            id="arrow00001elem-leftelem-right-start"
-            markerHeight="44"
-            markerUnits="strokeWidth"
-            markerWidth="44"
-            orient="auto-start-reverse"
-            refX="24"
-            refY="22"
-          >
-            <circle
-              cx="22"
-              cy="22"
-              fill="#c0ffee"
-              r="11"
-              stroke="tomato"
-              stroke-width="2"
-            />
-          </marker>
-          <marker
-            id="arrow00001elem-leftelem-right-end"
-            markerHeight="6"
-            markerUnits="strokeWidth"
-            markerWidth="10"
-            orient="auto-start-reverse"
-            refX="0"
-            refY="3"
-          >
-            <path
-              d="M0,0 L0,6 L10,3 z"
-              fill="#f00"
-            />
-          </marker>
-        </defs>
-        <g>
-          <path
-            d="M-22,0 C-1,0 -1,0 20,0"
-            marker-end="url(#arrow00001elem-leftelem-right-end)"
-            marker-start="url(#arrow00001elem-leftelem-right-start)"
-            style="fill: none; stroke: #f00; stroke-width: 2;"
-          />
         </g>
       </svg>
       <div

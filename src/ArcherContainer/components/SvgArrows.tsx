@@ -1,18 +1,19 @@
 import React from 'react';
-import SvgArrow from '../../SvgArrow/SvgArrow';
+import { Property } from 'csstype';
 import Vector2 from '../../geometry/Vector2';
 import {
   getPointCoordinatesFromAnchorPosition,
-  getPointFromElement,
+  resolveAutoAnchor,
 } from '../../geometry/rectHelper';
+import SvgArrow from '../../SvgArrow/SvgArrow';
 import { SourceToTargetType } from '../../types';
 import { createShapeObj, getMarkerId, getSourceToTargets } from '../ArcherContainer.helpers';
 import { ArcherContainerProps, SourceToTargetsArrayType } from '../ArcherContainer.types';
+import { ElementRects } from '../ArcherContainer.hooks';
 
 interface CommonProps {
-  enableStartMarker: ArcherContainerProps['enableStartMarker'];
-  enableEndMarker: ArcherContainerProps['enableEndMarker'];
-  startShape: NonNullable<ArcherContainerProps['startShape']>;
+  startMarker: ArcherContainerProps['startMarker'];
+  endMarker: ArcherContainerProps['endMarker'];
   endShape: NonNullable<ArcherContainerProps['endShape']>;
   strokeColor: NonNullable<ArcherContainerProps['strokeColor']>;
   strokeWidth: NonNullable<ArcherContainerProps['strokeWidth']>;
@@ -21,7 +22,9 @@ interface CommonProps {
   lineStyle: ArcherContainerProps['lineStyle'];
   offset: ArcherContainerProps['offset'];
   uniqueId: string;
-  refs: Record<string, HTMLElement>;
+  rects: ElementRects;
+  hitSlop?: number;
+  cursor?: Property.Cursor;
 }
 
 const AdaptedArrow = (
@@ -31,34 +34,46 @@ const AdaptedArrow = (
     },
 ) => {
   const style = props.style || {};
-  const enableStartMarker = style.enableStartMarker ?? props.enableStartMarker ?? false;
-  const enableEndMarker = style.enableEndMarker ?? props.enableEndMarker ?? true;
+  const newStartMarker = style.startMarker || props.startMarker;
+  const newEndMarker = style.endMarker ?? props.endMarker ?? true;
 
-  const newStartShape = createShapeObj(style, props.startShape, true);
-  const newEndShape = createShapeObj(style, props.endShape, false);
+  const newEndShape = createShapeObj(style, props.endShape);
 
+  const domAttributes = props.domAttributes;
+  const cursor = props.cursor;
+  const hitSlop = props.hitSlop;
   const newStrokeColor = style.strokeColor || props.strokeColor;
   const newStrokeWidth = style.strokeWidth || props.strokeWidth;
   const newStrokeDasharray = style.strokeDasharray || props.strokeDasharray;
   const newNoCurves = !!(style.noCurves || props.noCurves);
   const newLineStyle = style.lineStyle || props.lineStyle || (newNoCurves ? 'angle' : 'curve');
   const newOffset = props.offset || 0;
-  const startingAnchorOrientation = props.source.anchor;
+
+  const sourceRect = props.rects[props.source.id];
+  const targetRect = props.rects[props.target.id];
+
+  // Resolve 'auto' anchors here, where both rects are available: each endpoint anchors to
+  // the edge that faces the other element, so arrows re-orient as elements move.
+  const startingAnchorOrientation =
+    props.source.anchor === 'auto'
+      ? resolveAutoAnchor(sourceRect, targetRect)
+      : props.source.anchor;
 
   const startingPoint = getPointCoordinatesFromAnchorPosition(
-    props.source.anchor,
-    props.source.id,
+    startingAnchorOrientation,
     props.parentCoordinates,
-    props.refs,
+    sourceRect,
   );
 
-  const endingAnchorOrientation = props.target.anchor;
+  const endingAnchorOrientation =
+    props.target.anchor === 'auto'
+      ? resolveAutoAnchor(targetRect, sourceRect)
+      : props.target.anchor;
 
   const endingPoint = getPointCoordinatesFromAnchorPosition(
-    props.target.anchor,
-    props.target.id,
+    endingAnchorOrientation,
     props.parentCoordinates,
-    props.refs,
+    targetRect,
   );
 
   if (!startingPoint) {
@@ -82,28 +97,29 @@ const AdaptedArrow = (
       strokeWidth={newStrokeWidth}
       strokeDasharray={newStrokeDasharray}
       arrowLabel={props.label}
-      startArrowMarkerId={getMarkerId(props.uniqueId, props.source, props.target, true)}
-      endArrowMarkerId={getMarkerId(props.uniqueId, props.source, props.target, false)}
+      arrowMarkerId={getMarkerId(props.uniqueId, props.source, props.target)}
       lineStyle={newLineStyle}
       offset={newOffset}
-      enableStartMarker={enableStartMarker}
-      enableEndMarker={enableEndMarker}
-      startShape={newStartShape}
+      enableStartMarker={!!newStartMarker}
+      disableEndMarker={!newEndMarker}
       endShape={newEndShape}
+      domAttributes={domAttributes}
+      hitSlop={hitSlop}
+      cursor={cursor}
     />
   );
 };
 
 export const SvgArrows = (
   props: {
-    parentCurrent: HTMLDivElement | null | undefined;
+    parentCoordinates: Vector2 | null;
     sourceToTargetsMap: Record<string, SourceToTargetsArrayType>;
   } & CommonProps,
 ) => {
-  const parentCoordinates = getPointFromElement(props.parentCurrent);
+  const parentCoordinates = props.parentCoordinates;
 
   if (!parentCoordinates) {
-    // This happens when parent ref is not ready yet
+    // This happens when the parent has not been measured yet
     return null;
   }
 
@@ -120,9 +136,11 @@ export const SvgArrows = (
           className={currentRelation.className}
           label={currentRelation.label}
           style={currentRelation.style || {}}
-          enableStartMarker={props.enableStartMarker}
-          enableEndMarker={props.enableEndMarker}
-          startShape={props.startShape}
+          domAttributes={currentRelation.domAttributes}
+          hitSlop={currentRelation.hitSlop}
+          cursor={currentRelation.cursor}
+          startMarker={props.startMarker}
+          endMarker={props.endMarker}
           endShape={props.endShape}
           strokeColor={props.strokeColor}
           strokeWidth={props.strokeWidth}
@@ -131,7 +149,7 @@ export const SvgArrows = (
           lineStyle={props.lineStyle}
           offset={props.offset}
           parentCoordinates={parentCoordinates}
-          refs={props.refs}
+          rects={props.rects}
           uniqueId={props.uniqueId}
         />
       ))}

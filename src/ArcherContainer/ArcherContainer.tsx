@@ -1,18 +1,22 @@
-import React, { useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react';
-import ResizeObserver from 'resize-observer-polyfill';
+import React, { useCallback, useId, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import { SourceToTargetType } from '../types';
-import { shapeDefaultProp } from './ArcherContainer.constants';
 import { ArcherContainerContext, ArcherContainerContextProvider } from './ArcherContainer.context';
-import { useObserveElements, useResizeListener } from './ArcherContainer.hooks';
 import {
-  ArcherContainerHandle,
-  ArcherContainerProps,
   SourceToTargetsArrayType,
+  ArcherContainerProps,
+  ArcherContainerHandle,
 } from './ArcherContainer.types';
-import { ArrowMarkers } from './components/Markers';
 import { SvgArrows } from './components/SvgArrows';
+import { endShapeDefaultProp } from './ArcherContainer.constants';
+import { ArrowMarkers } from './components/Markers';
+import {
+  useArcherMeasurements,
+  useObserveElements,
+  useResizeListener,
+} from './ArcherContainer.hooks';
+import { encodeId } from '../utils/encodeId';
 
-const defaultSvgContainerStyle = {
+const defaultSvgContainerStyle: React.CSSProperties = {
   position: 'absolute',
   width: '100%',
   height: '100%',
@@ -24,18 +28,17 @@ const defaultSvgContainerStyle = {
 const ArcherContainer = React.forwardRef<ArcherContainerHandle, ArcherContainerProps>(
   (
     {
-      startShape = shapeDefaultProp,
-      endShape = shapeDefaultProp,
+      endShape = endShapeDefaultProp,
       strokeColor = '#f00',
       strokeWidth = 2,
       svgContainerStyle = {},
-      enableStartMarker = false,
-      enableEndMarker = true,
       noCurves,
       children,
       className,
+      endMarker,
       lineStyle,
       offset,
+      startMarker,
       strokeDasharray,
       style,
     }: ArcherContainerProps,
@@ -45,17 +48,16 @@ const ArcherContainer = React.forwardRef<ArcherContainerHandle, ArcherContainerP
     const [sourceToTargetsMap, setSourceToTargetsMap] = useState<
       Record<string, SourceToTargetsArrayType>
     >({});
-    const observer = useRef<ResizeObserver>(
-      new ResizeObserver(() => {
-        refreshScreen();
-      }),
-    ).current;
 
     const parent = useRef<HTMLDivElement>(null);
 
-    const [, updateState] = React.useState<{}>();
+    // useId() is SSR-safe and deterministic. It can contain colons, which are
+    // invalid in the url(#...) marker references, so sanitize it.
+    const uniqueId = encodeId(useId());
 
-    const uniqueId = useRef<string>(`arrow${Math.random().toString().slice(2)}`).current;
+    // Measurements live in state (computed in a layout effect), so render is
+    // pure. refreshScreen forces a re-measure — see useArcherMeasurements.
+    const { measurements, refreshScreen } = useArcherMeasurements(parent, refs, sourceToTargetsMap);
 
     useImperativeHandle(
       archerContainerRef,
@@ -64,12 +66,6 @@ const ArcherContainer = React.forwardRef<ArcherContainerHandle, ArcherContainerP
         arrowMarkerUniquePrefix: uniqueId,
       }),
     );
-
-    /**
-     * Use this to recompute all the arrow positions. Useful if arrows do not properly rerender
-     * after the viewport or some elements moved.
-     */
-    const refreshScreen = React.useCallback(() => updateState({}), []);
 
     const _registerTransitions = useCallback(
       (elementId: string, newSourceToTargets: SourceToTargetType[]): void => {
@@ -111,7 +107,7 @@ const ArcherContainer = React.forwardRef<ArcherContainerHandle, ArcherContainerP
     }, []);
 
     const _svgContainerStyle = useMemo(
-      (): Record<string, any> => ({
+      (): React.CSSProperties => ({
         ...defaultSvgContainerStyle,
         ...svgContainerStyle,
       }),
@@ -128,7 +124,7 @@ const ArcherContainer = React.forwardRef<ArcherContainerHandle, ArcherContainerP
 
     useResizeListener(refreshScreen);
 
-    useObserveElements(refs, observer);
+    useObserveElements(refs, refreshScreen);
 
     const contextValue = useMemo(
       () => ({
@@ -146,9 +142,6 @@ const ArcherContainer = React.forwardRef<ArcherContainerHandle, ArcherContainerP
           <svg style={_svgContainerStyle}>
             <defs>
               <ArrowMarkers
-                enableStartMarker={enableStartMarker}
-                enableEndMarker={enableEndMarker}
-                startShape={startShape}
                 endShape={endShape}
                 sourceToTargetsMap={sourceToTargetsMap}
                 strokeColor={strokeColor}
@@ -156,9 +149,8 @@ const ArcherContainer = React.forwardRef<ArcherContainerHandle, ArcherContainerP
               />
             </defs>
             <SvgArrows
-              enableStartMarker={enableStartMarker}
-              enableEndMarker={enableEndMarker}
-              startShape={startShape}
+              startMarker={startMarker}
+              endMarker={endMarker}
               endShape={endShape}
               strokeColor={strokeColor}
               strokeWidth={strokeWidth}
@@ -166,8 +158,8 @@ const ArcherContainer = React.forwardRef<ArcherContainerHandle, ArcherContainerP
               noCurves={noCurves}
               lineStyle={lineStyle}
               offset={offset}
-              parentCurrent={parent.current}
-              refs={refs}
+              parentCoordinates={measurements.parentCoordinates}
+              rects={measurements.rects}
               uniqueId={uniqueId}
               sourceToTargetsMap={sourceToTargetsMap}
             />

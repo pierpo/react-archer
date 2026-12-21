@@ -1,14 +1,15 @@
 import * as React from 'react';
+import { vi, type Mock } from 'vitest';
 import ArcherElement from '../ArcherElement';
 import { RelationType } from '../../types';
 import { fireEvent, render } from '@testing-library/react';
 import { ArcherContainerContextProvider } from '../../ArcherContainer/ArcherContainer.context';
 
 describe('ArcherElement', () => {
-  let registerChildMock: jest.Mock<any, any>;
-  let unregisterChildMock: jest.Mock<any, any>;
-  let registerTransitionsMock: jest.Mock<any, any>;
-  let unregisterTransitionsMock: jest.Mock<any, any>;
+  let registerChildMock: Mock;
+  let unregisterChildMock: Mock;
+  let registerTransitionsMock: Mock;
+  let unregisterTransitionsMock: Mock;
 
   const children = <div>hi</div>;
   const defaultProps = {
@@ -87,10 +88,10 @@ describe('ArcherElement', () => {
   };
 
   beforeEach(() => {
-    registerChildMock = jest.fn();
-    unregisterChildMock = jest.fn();
-    registerTransitionsMock = jest.fn();
-    unregisterTransitionsMock = jest.fn();
+    registerChildMock = vi.fn();
+    unregisterChildMock = vi.fn();
+    registerTransitionsMock = vi.fn();
+    unregisterTransitionsMock = vi.fn();
   });
 
   it('should register and unregister child on mounting ref callback', () => {
@@ -105,6 +106,36 @@ describe('ArcherElement', () => {
     expect(registerChildMock).toHaveBeenCalledTimes(1);
     expect(unregisterChildMock).toHaveBeenCalledTimes(1);
     expect(unregisterTransitionsMock).toHaveBeenCalledTimes(1);
+  });
+
+  describe('child ref', () => {
+    const renderWithChild = (child: React.ReactElement) =>
+      render(
+        <MockArcherContainer
+          registerChild={registerChildMock}
+          unregisterChild={unregisterChildMock}
+          registerTransitions={registerTransitionsMock}
+          unregisterTransitions={unregisterTransitionsMock}
+        >
+          <ArcherElement id="with-ref">{child}</ArcherElement>
+        </MockArcherContainer>,
+      );
+
+    it('should keep an object ref set on the child', () => {
+      const childRef = React.createRef<HTMLDivElement>();
+      renderWithChild(<div ref={childRef}>child</div>);
+
+      expect(childRef.current).toBeInstanceOf(HTMLDivElement);
+      expect(registerChildMock).toHaveBeenCalledWith('with-ref', childRef.current);
+    });
+
+    it('should keep a callback ref set on the child', () => {
+      const childRef = vi.fn();
+      renderWithChild(<div ref={childRef}>child</div>);
+
+      expect(childRef).toHaveBeenCalledWith(expect.any(HTMLDivElement));
+      expect(registerChildMock).toHaveBeenCalledWith('with-ref', childRef.mock.calls[0][0]);
+    });
   });
 
   describe('lifecycle', () => {

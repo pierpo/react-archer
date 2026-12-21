@@ -16,6 +16,28 @@
 // Import commands.js using ES2015 syntax:
 import './commands';
 
+// Remove the sources of visual noise between runs and machines: scrollbars
+// (their presence and width depend on the OS), animations, and the blinking
+// text caret.
+const STABLE_RENDERING_CSS = `
+  html, body, * { scrollbar-width: none !important; }
+  ::-webkit-scrollbar { display: none !important; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    caret-color: transparent !important;
+  }
+`;
+
+// Injected before the app renders, so arrows are measured with the final layout.
+Cypress.on('window:before:load', (win) => {
+  win.document.addEventListener('DOMContentLoaded', () => {
+    const style = win.document.createElement('style');
+    style.textContent = STABLE_RENDERING_CSS;
+    win.document.head.appendChild(style);
+  });
+});
+
 // Alternatively you can use CommonJS syntax:
 // require('./commands')
 

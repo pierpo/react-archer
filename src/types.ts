@@ -1,15 +1,35 @@
+import { DOMAttributes } from 'react';
+import { Property } from 'csstype';
+
 export type ValidLineStyles = 'angle' | 'straight' | 'curve';
 
-export type AnchorPositionType = 'top' | 'bottom' | 'left' | 'right' | 'middle';
+export type AnchorPositionType =
+  | 'top'
+  | 'bottom'
+  | 'left'
+  | 'right'
+  | 'top-left'
+  | 'top-right'
+  | 'bottom-left'
+  | 'bottom-right'
+  | 'middle'
+  | 'auto';
 
 export type RelationType = {
   targetId: string;
-  targetAnchor: AnchorPositionType;
-  sourceAnchor: AnchorPositionType;
+  /** Defaults to `'auto'`, which picks the facing edge based on the live positions. */
+  targetAnchor?: AnchorPositionType;
+  /** Defaults to `'auto'`, which picks the facing edge based on the live positions. */
+  sourceAnchor?: AnchorPositionType;
   order?: number;
   label?: React.ReactNode | null | undefined;
   className?: string;
   style?: LineType;
+  domAttributes?: DOMAttributes<SVGElement>;
+  /** Allows to make the mouse selectable arrow thicker */
+  hitSlop?: number;
+  /** Allows to customize the hovering cursor for a selectable arrow */
+  cursor?: Property.Cursor;
 };
 
 export type EntityRelationType = {
@@ -24,6 +44,9 @@ export type SourceToTargetType = {
   order: number;
   label?: React.ReactNode | null | undefined;
   style?: LineType;
+  domAttributes?: DOMAttributes<SVGElement>;
+  hitSlop?: number;
+  cursor?: Property.Cursor;
 };
 
 export type ArrowShapeType = {
@@ -44,14 +67,13 @@ export type ShapeType = {
 };
 
 export type LineType = {
-  startShape?: ShapeType;
   endShape?: ShapeType;
   strokeColor?: string;
   strokeWidth?: number;
   strokeDasharray?: string;
   noCurves?: boolean;
-  enableStartMarker?: boolean;
-  enableEndMarker?: boolean;
+  startMarker?: boolean;
+  endMarker?: boolean;
   lineStyle?: ValidLineStyles;
 };
 

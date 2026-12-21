@@ -1,12 +1,13 @@
-import { render } from '@testing-library/react';
 import React from 'react';
-import Vector2 from '../geometry/Vector2';
-import SvgArrow, {
+import SvgArrow from './SvgArrow';
+import {
   computeArrowPointAccordingToArrowHead,
+  computeStartingAnchorPosition,
   computeEndingAnchorPosition,
   computeLabelDimensions,
-  computeStartingAnchorPosition,
-} from './SvgArrow';
+} from './SvgArrow.helpers';
+import Vector2 from '../geometry/Vector2';
+import { render } from '@testing-library/react';
 
 const expectAttribute = (attributes: NamedNodeMap, key: string, expectedValue: string) => {
   expect(attributes?.getNamedItem(key)?.value).toEqual(expectedValue);
@@ -150,7 +151,7 @@ describe('SvgArrow', () => {
         },
         expected: {
           xAnchor2: 5,
-          yAnchor2: 11,
+          yAnchor2: -7,
         },
       },
       {
@@ -163,8 +164,25 @@ describe('SvgArrow', () => {
           endingAnchor: 'left',
         },
         expected: {
-          xAnchor2: 7.5,
+          xAnchor2: 2.5,
           yAnchor2: 2,
+        },
+      },
+      {
+        // Overlapping vertical pair: the source's bottom edge (yStart) sits BELOW the
+        // target's top edge (yEnd). The control point must still land above yEnd so the
+        // end tangent points down into the 'top' edge and the marker is not reversed.
+        message: 3,
+        input: {
+          xStart: 0,
+          yStart: 30,
+          xEnd: 0,
+          yEnd: 10,
+          endingAnchor: 'top',
+        },
+        expected: {
+          xAnchor2: 0,
+          yAnchor2: 0,
         },
       },
     ] as const;
@@ -231,20 +249,13 @@ describe('SvgArrow', () => {
       endingAnchorOrientation: 'top',
       strokeColor: 'blue',
       strokeWidth: 2,
-      startArrowMarkerId: 'arrow123123-start',
-      endArrowMarkerId: 'arrow123123-end',
+      arrowMarkerId: 'arrow123123',
       lineStyle: 'curve',
       endShape: {
         arrow: {
           arrowLength: 10,
         },
       },
-      startShape: {
-        arrow: {
-          arrowLength: 10,
-        },
-      },
-      enableEndMarker: true,
     } as const;
 
     it('should render path with proper coordinates', () => {
@@ -256,12 +267,12 @@ describe('SvgArrow', () => {
       const path = getBySelector('path');
       const attributes = path?.attributes;
       expectAttribute(attributes, 'd', 'M10,10 C10,10 30,10 30,10');
-      expectAttribute(attributes, 'marker-end', 'url(#arrow123123-end)');
+      expectAttribute(attributes, 'marker-end', 'url(#arrow123123)');
       expectAttribute(attributes, 'style', 'fill: none; stroke: blue; stroke-width: 2;');
     });
 
     // This test is not relevant, "angle" has no effect... probably because of some jsdom mocks
-    xit('should render path with no curves coordinates', () => {
+    it.skip('should render path with no curves coordinates', () => {
       render(
         <svg>
           <SvgArrow {...props} lineStyle="angle" />
@@ -270,7 +281,7 @@ describe('SvgArrow', () => {
       const path = getBySelector('path');
       const attributes = path?.attributes;
       expectAttribute(attributes, 'd', 'M10,10 C10,10 30,10 30,10');
-      expectAttribute(attributes, 'marker-end', 'url(#arrow123123-end)');
+      expectAttribute(attributes, 'marker-end', 'url(#arrow123123)');
       expectAttribute(attributes, 'style', 'fill: none; stroke: blue; stroke-width: 2;');
     });
 
@@ -283,7 +294,7 @@ describe('SvgArrow', () => {
       const path = getBySelector('path');
       const attributes = path?.attributes;
       expectAttribute(attributes, 'd', 'M10,10 15.85786437626905,15.857864376269049');
-      expectAttribute(attributes, 'marker-end', 'url(#arrow123123-end)');
+      expectAttribute(attributes, 'marker-end', 'url(#arrow123123)');
       expectAttribute(attributes, 'style', 'fill: none; stroke: blue; stroke-width: 2;');
     });
   });

@@ -1,30 +1,22 @@
 import {
-  EntityRelationType,
-  LineType,
-  ShapeType,
-  SourceToTargetType,
   ValidShapeTypes,
+  LineType,
+  SourceToTargetType,
+  ShapeType,
+  EntityRelationType,
 } from '../types';
 import { SourceToTargetsArrayType } from './ArcherContainer.types';
 
 const possibleShapes: Array<ValidShapeTypes> = ['arrow', 'circle'];
 
-export const getShapeStyleFromShape = (style: LineType, isStartShape: boolean) => {
-  return isStartShape ? style.startShape : style.endShape;
-};
+const getDeclaredShape = (shape?: ShapeType): ValidShapeTypes | undefined =>
+  shape
+    ? (Object.keys(shape) as ValidShapeTypes[]).find((key) => possibleShapes.includes(key))
+    : undefined;
 
-export const getShapeFromStyle = (shapeObj: LineType, isStartShape: boolean) => {
-  const shapeStyle = getShapeStyleFromShape(shapeObj, isStartShape);
-  if (!shapeStyle) {
-    return possibleShapes[0];
-  }
-
-  return (
-    (Object.keys(shapeStyle) as ValidShapeTypes[]).filter((key) =>
-      possibleShapes.includes(key),
-    )[0] || possibleShapes[0]
-  );
-};
+/** Precedence: per-relation style -> container endShape -> arrow. */
+export const getEndShapeFromStyle = (shapeObj: LineType, containerEndShape?: ShapeType) =>
+  getDeclaredShape(shapeObj.endShape) ?? getDeclaredShape(containerEndShape) ?? possibleShapes[0];
 
 export const getSourceToTargets = (
   sourceToTargetsMap: Record<string, SourceToTargetsArrayType>,
@@ -39,24 +31,23 @@ export const getSourceToTargets = (
     .sort((a, b) => a.order - b.order);
 };
 
-export const createShapeObj = (style: LineType, shape: ShapeType, isStartShape: boolean) => {
-  const chosenShape = getShapeFromStyle(style, isStartShape);
-  const shapeStyle = getShapeStyleFromShape(style, isStartShape);
+export const createShapeObj = (style: LineType, endShape: ShapeType) => {
+  const chosenEndShape = getEndShapeFromStyle(style, endShape);
   const shapeObjMap = {
     arrow: () => ({
       arrow: {
-        ...shape?.arrow,
-        ...shapeStyle?.arrow,
+        ...endShape?.arrow,
+        ...style.endShape?.arrow,
       },
     }),
     circle: () => ({
       circle: {
-        ...shape?.circle,
-        ...shapeStyle?.circle,
+        ...endShape?.circle,
+        ...style.endShape?.circle,
       },
     }),
   };
-  return shapeObjMap[chosenShape]();
+  return shapeObjMap[chosenEndShape]();
 };
 
 /** Generates an id for an arrow marker
@@ -67,7 +58,6 @@ export const getMarkerId = (
   uniqueId: string,
   source: EntityRelationType,
   target: EntityRelationType,
-  isStartShape: boolean,
 ): string => {
-  return `${uniqueId}${source.id}${target.id}-${isStartShape ? 'start' : 'end'}`;
+  return `${uniqueId}${source.id}${target.id}`;
 };
